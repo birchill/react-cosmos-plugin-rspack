@@ -17,7 +17,7 @@
     "webpack-hot-middleware": "2.26.1"
   },
   "devDependencies": {
-    "@release-it/conventional-changelog": "10.0.5",
+    "@changesets/cli": "3.0.1",
     "@rollup/plugin-virtual": "3.0.2",
     "@rspack/core": "2.0.2",
     "@types/node": "24.12.2",
@@ -30,7 +30,6 @@
     "react-cosmos-core": "7.2.0",
     "react-error-overlay": "6.0.9",
     "react-plugin": "3.0.0-alpha.4",
-    "release-it": "19.2.4",
     "tsdown": "0.21.1",
     "typescript": "5.9.3"
   },
@@ -44,7 +43,7 @@
   "scripts": {
     "prepublishOnly": "pnpm build",
     "build": "tsdown && cp src/server/rspackConfig/userImportsLoader.cjs dist/server",
-    "release": "release-it",
+    "ci:publish": "pnpm changeset publish",
     "prepare": "husky"
   },
   "peerDependencies": {

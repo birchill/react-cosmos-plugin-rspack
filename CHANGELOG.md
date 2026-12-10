@@ -1,6 +1,8 @@
 # Changelog
 
-## [3.0.0](https://github.com/birchill/react-cosmos-plugin-rspack/compare/v2.0.2...v3.0.0) (2026-05-07)
+## 3.0.0
+
+[Compare changes since 2.0.2](https://github.com/birchill/react-cosmos-plugin-rspack/compare/v2.0.2...v3.0.0) (2026-05-07)
 
 ### ⚠ BREAKING CHANGES
 
