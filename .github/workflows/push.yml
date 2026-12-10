@@ -39,6 +39,7 @@ jobs:
         run: pnpm knip
 
   release:
+    name: Release
     if: github.repository == 'birchill/react-cosmos-plugin-rspack' && github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: test
     runs-on: ubuntu-latest
