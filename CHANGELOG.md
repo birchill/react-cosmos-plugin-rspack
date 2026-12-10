@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1
+
+### Patch Changes
+
+- 506da6c: Use the app's React Cosmos renderer for both the fixture provider and fixture hooks. This keeps fixture controls such as dark mode working when multiple renderer versions are installed.
+
 ## 3.0.0
 
 [Compare changes since 2.0.2](https://github.com/birchill/react-cosmos-plugin-rspack/compare/v2.0.2...v3.0.0) (2026-05-07)
