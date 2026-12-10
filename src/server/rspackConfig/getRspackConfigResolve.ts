@@ -8,7 +8,29 @@ export function getRspackConfigResolve(
   config: CosmosConfig,
   rspackConfig: Configuration
 ): ResolveOptions {
-  return resolveLocalReactDeps(config, rspackConfig.resolve);
+  const resolve = resolveLocalReactDeps(config, rspackConfig.resolve);
+  const cosmosClient = resolveFromSilent(config.rootDir, 'react-cosmos/client');
+  if (!cosmosClient) {
+    throw new Error('[Cosmos] Local dependency not found: react-cosmos/client');
+  }
+
+  // The DOM renderer and fixture hooks must share the host's fixture context.
+  const cosmosDir = path.dirname(cosmosClient);
+  const alias: NonNullable<ResolveOptions['alias']> = { ...resolve.alias };
+  for (const request of [
+    'react-cosmos-renderer',
+    'react-cosmos-renderer/client',
+  ]) {
+    const rendererPath = resolveFromSilent(cosmosDir, request);
+    if (!rendererPath) {
+      throw new Error(
+        `[Cosmos] Could not resolve ${request} from react-cosmos`
+      );
+    }
+    alias[`${request}$`] = rendererPath;
+  }
+
+  return { ...resolve, alias };
 }
 
 function resolveLocalReactDeps(
